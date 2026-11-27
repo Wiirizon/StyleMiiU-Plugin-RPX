@@ -95,7 +95,7 @@ For a clean release build, run `make clean` before `make -j4`. See
 
 GitHub Actions builds a clean plugin in the project's Docker toolchain on pushes
 and pull requests to `main` or `master`. The `stylemiiu-rpx-plugin` artifact
-contains `stylemiiu.wps` and `stylemiiu.elf`. Automated builds verify compilation
+contains the ready `stylemiiu.wps` file. Automated builds verify compilation
 only; Wii U Aroma hardware behavior still requires manual validation.
 
 ## Validation status

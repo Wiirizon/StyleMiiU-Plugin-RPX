@@ -34,7 +34,5 @@ jobs:
         with:
           name: stylemiiu-rpx-plugin
           if-no-files-found: error
-          path: |
-            stylemiiu.wps
-            stylemiiu.elf
+          path: stylemiiu.wps
           retention-days: 30
