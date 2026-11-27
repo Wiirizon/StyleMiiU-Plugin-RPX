@@ -30,7 +30,7 @@ A step to step guide on how to use it:
 3. Once you exit the WUPS menu, the Home Menu should restart and once it gets restarted, your Home Menu will now have the theme you chose applied to it.
 
 Additional options:
-- Shuffle themes: This option tries to mimic the 3DS' option of shuffling themes, you can use it by simply activating the option and then in **Available Themes**, select the themes you want to shuffle through. The themes will change **every time you restart the console or exiting back to the menu**. If you disable this option, then the last theme you selected will become the default theme for it to fallback on.
+- Shuffle themes: This option tries to mimic the 3DS' option of shuffling themes. Activate it, then in **Available Themes**, enable the themes you want to shuffle through. The theme changes **every time you restart the console or exit back to the menu**. With shuffle disabled, the plugin does not restore the last theme you selected; it uses the first entry in its enabled-theme set. If multiple themes remain enabled, the choice is not guaranteed to be the most recently selected or alphabetically first.
 - Mashup themes: This option makes the themes get mixed with each other every time you restart the console or enter and exit to the menu, providing mixes of music, themes and even miscellaneous stuff like the Wii cursor. *Shuffle themes must also be enabled for this to work.*
 
 ## men.rpx themes
@@ -45,7 +45,7 @@ Select it under **StyleMiiU RPX > Available Themes**, with **Mashup themes** tur
 
 Only use RPX files from sources you trust: they run as homebrew code and can access your console and SD card.
 
-This needs Aroma's RPXLoadingModule. The executable is launched as homebrew through Aroma's wrapper application, rather than replacing the system menu in memory. Use a homebrew menu built to run this way; a dumped or patched Nintendo menu is not supported. WiiUNX2 still needs testing on a console with this launch method.
+This needs Aroma's RPXLoadingModule. The executable is launched as homebrew through Aroma's wrapper application, rather than replacing the system menu in memory. Use a homebrew menu built to run this way; a dumped or patched Nintendo menu is not supported. The available WiiUNX2 hardware report does not identify whether it tested this exact RPXLoadingModule launch path; see **Validation status**.
 
 To switch back, open the plugin menu from the custom menu and choose a regular theme, clear the current theme, or disable StyleMiiU RPX. Closing the plugin menu returns to the Wii U Menu. If an executable prevents you from reaching the plugin menu, power off and remove its `men.rpx` from the SD card.
 
@@ -102,9 +102,11 @@ only; Wii U Aroma hardware behavior still requires manual validation.
 
 The project has been reported working on real Wii U hardware with WiiUNX2,
 multiple regular themes, notifications, shuffle, mashups, and recovery to the
-stock Wii U Menu after disabling the plugin. These results are useful
-compatibility evidence, but they do not guarantee that every theme, region,
-system configuration, or future Aroma version will behave identically.
+stock Wii U Menu after disabling the plugin. The report does not identify
+whether WiiUNX2 was launched through the `men.rpx`/RPXLoadingModule path
+described above, so that specific integration remains unverified. These results
+are useful compatibility evidence, but they do not guarantee that every theme,
+region, system configuration, or future Aroma version will behave identically.
 
 The `men.rpx` and `.bfstm` paths remain experimental and should be tested with
 trusted files before wider distribution.
