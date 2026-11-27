@@ -1,0 +1,40 @@
+name: Build StyleMiiU RPX
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout with pinned submodules
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
+
+      - name: Build WUPS plugin
+        run: |
+          docker build -t stylemiiu-builder .
+          docker run --rm -v "$PWD:/project" stylemiiu-builder sh -lc "make clean && make -j$(nproc)"
+
+      - name: Verify build outputs
+        run: |
+          test -s stylemiiu.wps
+          test -s stylemiiu.elf
+
+      - name: Upload plugin artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stylemiiu-rpx-plugin
+          if-no-files-found: error
+          path: |
+            stylemiiu.wps
+            stylemiiu.elf
+          retention-days: 30

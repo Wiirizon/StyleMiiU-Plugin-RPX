@@ -93,6 +93,11 @@ The output is `stylemiiu.wps`. On Windows, use the devkitPro MSYS2 shell.
 For a clean release build, run `make clean` before `make -j4`. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the complete development workflow.
 
+GitHub Actions builds a clean plugin in the project's Docker toolchain on pushes
+and pull requests to `main` or `master`. The `stylemiiu-rpx-plugin` artifact
+contains `stylemiiu.wps` and `stylemiiu.elf`. Automated builds verify compilation
+only; Wii U Aroma hardware behavior still requires manual validation.
+
 ## Validation status
 
 The project has been reported working on real Wii U hardware with WiiUNX2,
